@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { Counter } from './counter/counter';
-import { Test } from './test/test';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Counter, Test],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
-  template: `<h1>Hello Angular</h1> <app-counter /> <app-test />`,
+  templateUrl: './app.html',
 })
 export class App {}
