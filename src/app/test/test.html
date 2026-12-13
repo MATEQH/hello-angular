@@ -18,6 +18,6 @@
   <li>No items</li>
 }
 
-<img ngSrc="avatarUrl()" [class]="isActive() ? 'ring-4 ring-lime-500' : 'opacity-50 grayscale'"  />
+<img [src]="avatarUrl()" [class]="isActive() ? 'ring-4 ring-lime-500' : 'opacity-50 grayscale'"  />
 
 <input (input)="onType($event)" />
