@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-2 items-start border-2 w-fit p-2">
+  <p>You typed this: {{ typedText() }}</p>
+  <button (click)="user.set(null)">Log out</button>
+  <button (click)="user.set({ name: 'Matthew' })">Log in</button>
+  <button (click)="items.set([])">Clear items</button>
+  <button (click)="isActive.set(!isActive())">Toggle active</button>
+</div>
+
+@if (user(); as u) {
+  <p>Hello, {{ u.name }}!</p>
+} @else {
+  <p>Sign in</p>
+}
+
+@for (item of items(); track item.id) {
+  <li>{{ item.title }}</li>
+} @empty {
+  <li>No items</li>
+}
+
+<img ngSrc="avatarUrl()" [class]="isActive() ? 'ring-4 ring-lime-500' : 'opacity-50 grayscale'"  />
+
+<input (input)="onType($event)" />

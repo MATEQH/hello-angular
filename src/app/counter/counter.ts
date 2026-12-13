@@ -1,15 +1,16 @@
-import { Component, computed, signal } from "@angular/core";
+import { Component, computed, signal } from '@angular/core';
 
 @Component({
-    selector: 'app-counter',
-    templateUrl: 'counter.html',
+  imports: [],
+  selector: 'app-counter',
+  styleUrl: './counter.css',
+  templateUrl: './counter.html',
 })
-
 export class Counter {
-    count = signal(0); // useState(0)
-    double = computed(() => this.count() * 2); // useMemo
+  count = signal(0);
+  double = computed(() => this.count() * 2);
 
-    increment() {
-        this.count.update(c => c + 1); // vagy this.count.set(5)
-    }
+  increment() {
+    this.count.update(n => n + 1);
+  }
 }
